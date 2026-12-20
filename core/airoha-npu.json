@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "ubus_object": "luci.airoha_npu",
+  "summary": "Airoha NPU/PPE 诊断与 PON 端口拓扑(可选包 luci-app-airoha-npu 提供)",
+  "source": "core",
+  "_note": "仅当设备安装 luci-app-airoha-npu 时该 ubus 对象才存在;本机默认固件未安装,存在时也仅 ACL 放行 get* 只读方法。set* 方法不在 core ACL 授权范围内。",
+  "methods": {
+    "getStatus": {
+      "summary": "NPU 运行状态与 has_pon 标记",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getTopology": {
+      "summary": "端口/NPU 拓扑,包含 PON 端口与 LAN/Wi-Fi 的对应关系",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getPpeEntries": {
+      "summary": "读取 PPE 流表条目(硬件加速流)",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getDashboard": {
+      "summary": "NPU 仪表盘汇总,可带 ppe 参数",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getTokenInfo": {
+      "summary": "NPU token 使用信息",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getFrameEngine": {
+      "summary": "帧引擎信息",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getCryptoInfo": {
+      "summary": "加密引擎信息",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getWifiStats": {
+      "summary": "Wi-Fi 硬件加速统计",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getVlanOffload": {
+      "summary": "VLAN 卸载状态",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getPppoeOffload": {
+      "summary": "PPPoE 卸载状态",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getFlowOffload": {
+      "summary": "流卸载状态",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getApModeOffload": {
+      "summary": "AP 模式卸载状态",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "getDeviceMode": {
+      "summary": "设备工作模式",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  }
+}

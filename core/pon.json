@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "ubus_object": "network.device",
+  "summary": "网络设备状态:含 XG2010G 的 PON WAN 设备 pon0 的链路状态与收发统计",
+  "source": "core",
+  "_note": "在 Airoha AN7581 的 PON 设备上,pon0 承载 network.wan / network.wan6,可通过 network.interface.* 查看接口地址与 DNS。光模块收发光功率、LOS、OMCI/GPON 状态由 luci-app-onu 的 ponctl/pondctl 通过 file exec 提供,不在 ubus/uci 内;mcpd 的安全底线 deny file *,因此无法经 MCP 读取这些 PON 专用诊断。若安装 luci-app-airoha-npu,可用其 luci.airoha_npu 对象读取 PON/NPU 拓扑(见 airoha-npu.json)。",
+  "methods": {
+    "status": {
+      "summary": "获取全部网络设备(含 pon0)的 present/up/carrier、MAC、MTU 与 rx/tx 统计;PON WAN 的 carrier 与字节计数可从此读取",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "ubus_object": "firewall",
+  "summary": "防火墙状态查询",
+  "source": "core",
+  "_note": "fw4 (nftables) 本身不注册 ubus 对象,因此本文件在标准 OpenWrt 上通常不会生效 —— 查找不到对象时 hints 被忽略,不会有副作用。此处保留该文件是为了让实现了 ubus 接口的防火墙后端(第三方或后续版本)能直接被 AI 发现。防火墙的配置审计请走 uci_show firewall。",
+  "methods": {
+    "status": {
+      "summary": "获取防火墙当前状态与规则计数",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  }
+}

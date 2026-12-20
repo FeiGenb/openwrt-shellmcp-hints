@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "ubus_object": "network.interface.*",
+  "summary": "网络接口:查看链路状态、地址、路由与 DNS,或触发重新拨号",
+  "source": "core",
+  "methods": {
+    "status": {
+      "summary": "获取该接口的连接状态、IPv4/IPv6 地址、DNS 与 uptime",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "dump": {
+      "summary": "导出接口的完整状态(含设备与统计信息)",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "renew": {
+      "summary": "重新获取 DHCP 租约;会短暂中断该接口的连接",
+      "readonly": false,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    "up": {
+      "summary": "拉起该接口",
+      "readonly": false,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "down": {
+      "summary": "关闭该接口;会中断经由它的全部连接",
+      "readonly": false,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  }
+}

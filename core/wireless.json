@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "ubus_object": "hostapd.*",
+  "summary": "无线接入点实例(每个接口一个 ubus 对象,故此处用通配匹配)",
+  "source": "core",
+  "methods": {
+    "get_clients": {
+      "summary": "列出已关联的客户端(MAC、信号强度、速率)",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "get_status": {
+      "summary": "获取该 AP 的运行状态(信道、带宽、加密、客户端数)",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "deauthenticate": {
+      "summary": "强制某个客户端下线;会造成该客户端瞬断",
+      "readonly": false,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  }
+}

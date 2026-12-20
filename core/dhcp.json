@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "ubus_object": "dhcp",
+  "summary": "DHCP 服务状态(odhcpd)",
+  "source": "core",
+  "_note": "odhcpd 在部分 OpenWrt 版本上注册 ubus 对象 `dhcp`。若本设备上不存在该对象,hints 会被忽略而不会有副作用。DHCP 的配置请用 uci_show dhcp 读取。",
+  "methods": {
+    "ipv6leases": {
+      "summary": "列出 IPv6 租约",
+      "readonly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  }
+}
